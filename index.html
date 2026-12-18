@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===== BASIC META INFO (always include these 3) ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Nikhil — a student and aspiring web developer learning HTML, CSS and JavaScript.">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Open Graph tags = how the link looks when shared on social media -->
+  <meta property="og:title" content="Nikhil | Student & Web Developer">
+  <meta property="og:description" content="Portfolio of Nikhil — a student and aspiring web developer.">
+  <meta property="og:type" content="website">
+
+  <title>Nikhil | Student &amp; Web Developer</title>
+
+  <!-- Tiny inline favicon (the tab icon) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232f3a5f'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='%23a3a6ff' font-family='Arial' font-weight='bold'>N</text></svg>">
+
+  <!-- Google Font: Poppins (loaded before our CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Our own stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR (fixed menu at the top)
+       ============================================================ -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#home" class="nav__logo">Nikhil<span>.</span></a>
+
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list">
+          <li><a href="#home"     class="nav__link active">Home</a></li>
+          <li><a href="#about"    class="nav__link">About</a></li>
+          <li><a href="#skills"   class="nav__link">Skills</a></li>
+          <li><a href="#projects" class="nav__link">Projects</a></li>
+          <li><a href="#contact"  class="nav__link">Contact</a></li>
+        </ul>
+
+        <!-- Close button (only visible in the mobile menu) -->
+        <button class="nav__close" id="nav-close" aria-label="Close menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Hamburger button (only visible on mobile) -->
+      <button class="nav__toggle" id="nav-toggle" aria-label="Open menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         HERO — the first big screen visitors see
+         ============================================================ -->
+    <section class="hero" id="home">
+      <div class="container hero__container">
+        <div class="hero__content">
+          <p class="hero__subtitle">Hello, I'm</p>
+          <h1 class="hero__title">Nikhil<span class="accent">.</span></h1>
+          <h2 class="hero__role">I'm <span class="typing" id="typing">a Student.</span><span class="cursor">|</span></h2>
+          <p class="hero__description">
+            A curious student and aspiring web developer from Pune, India.
+            I build clean, responsive websites with HTML, CSS and JavaScript —
+            and I'm learning something new every single day.
+          </p>
+          <div class="hero__buttons">
+            <a href="#projects" class="btn btn--primary">View Projects</a>
+            <a href="#contact"  class="btn btn--outline">Contact Me</a>
+          </div>
+        </div>
+
+        <!-- A "fake code window" built with pure HTML/CSS — no image needed -->
+        <div class="hero__visual">
+          <div class="code-window">
+            <div class="code-window__bar">
+              <span class="dot dot--red"></span>
+              <span class="dot dot--yellow"></span>
+              <span class="dot dot--green"></span>
+            </div>
+            <pre class="code-window__body"><code><span class="c-key">const</span> <span class="c-var">student</span> = {
+  <span class="c-prop">name</span>:    <span class="c-str">"Nikhil"</span>,
+  <span class="c-prop">city</span>:    <span class="c-str">"Pune, India"</span>,
+  <span class="c-prop">skills</span>:  [<span class="c-str">"HTML"</span>, <span class="c-str">"CSS"</span>, <span class="c-str">"JS"</span>],
+  <span class="c-prop">learning</span>: <span class="c-bool">true</span>
+};</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="hero__scroll">Scroll <span>↓</span></a>
+    </section>
+
+    <!-- ============================================================
+         ABOUT
+         ============================================================ -->
+    <section class="about section" id="about">
+      <div class="container about__container">
+        <div class="about__image reveal">
+          <img src="images/about.jpg" alt="Illustration of Nikhil learning web development" loading="lazy">
+        </div>
+
+        <div class="about__content reveal">
+          <p class="section__eyebrow">About Me</p>
+          <h2 class="section__title">Who am I?</h2>
+          <p>
+            Hi! I'm <strong>Nikhil</strong>, a student who fell in love with web
+            development. What started as curiosity about "how websites work" turned
+            into a daily habit of coding and building.
+          </p>
+          <p>
+            I'm currently focused on mastering the three foundations of the web —
+            <strong>HTML, CSS and JavaScript</strong> — by building real projects
+            like this portfolio. My goal is to grow into a full-stack developer.
+          </p>
+
+          <div class="about__info">
+            <div class="info-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div><span>Location</span><strong>Pune, India</strong></div>
+            </div>
+            <div class="info-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <div><span>Email</span><strong>nikhil@example.com</strong></div>
+            </div>
+            <div class="info-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <div><span>Status</span><strong>Student &amp; Learner</strong></div>
+            </div>
+            <div class="info-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              <div><span>Goal</span><strong>Full-Stack Developer</strong></div>
+            </div>
+          </div>
+
+          <!-- TODO: update the email inside the link to your real email -->
+          <a href="mailto:nikhil@example.com" class="btn btn--primary">Let's Talk</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SKILLS
+         ============================================================ -->
+    <section class="skills section" id="skills">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">What I Know</p>
+          <h2 class="section__title">My Skills</h2>
+          <p class="section__subtitle">The tools and technologies I'm learning and using in my projects.</p>
+        </div>
+
+        <div class="skills__grid">
+          <!-- Each skill card: the data-level attribute is read by script.js -->
+          <article class="skill-card reveal">
+            <h3>HTML5</h3>
+            <p>Semantic structure, forms, accessibility basics and clean markup.</p>
+            <div class="skill-bar"><div class="skill-bar__fill" data-level="90%"></div></div>
+            <span class="skill-card__level">90%</span>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3>CSS3</h3>
+            <p>Flexbox, Grid, animations, custom properties and responsive design.</p>
+            <div class="skill-bar"><div class="skill-bar__fill" data-level="85%"></div></div>
+            <span class="skill-card__level">85%</span>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3>JavaScript</h3>
+            <p>DOM manipulation, events, arrays &amp; objects, ES6+ features.</p>
+            <div class="skill-bar"><div class="skill-bar__fill" data-level="75%"></div></div>
+            <span class="skill-card__level">75%</span>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3>Responsive Design</h3>
+            <p>Mobile-first layouts that look great on phones, tablets and desktops.</p>
+            <div class="skill-bar"><div class="skill-bar__fill" data-level="80%"></div></div>
+            <span class="skill-card__level">80%</span>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3>Git &amp; GitHub</h3>
+            <p>Version control, commits, branches and pushing code to GitHub.</p>
+            <div class="skill-bar"><div class="skill-bar__fill" data-level="70%"></div></div>
+            <span class="skill-card__level">70%</span>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3>VS Code</h3>
+            <p>My main editor — shortcuts, extensions, debugging and Live Server.</p>
+            <div class="skill-bar"><div class="skill-bar__fill" data-level="85%"></div></div>
+            <span class="skill-card__level">85%</span>
+          </article>
+        </div>
+
+        <div class="skills__tools reveal">
+          <h3>Tools I Use</h3>
+          <div class="tools-list">
+            <span class="tool-pill">VS Code</span>
+            <span class="tool-pill">Git</span>
+            <span class="tool-pill">GitHub</span>
+            <span class="tool-pill">Chrome DevTools</span>
+            <span class="tool-pill">Figma</span>
+            <span class="tool-pill">Netlify / Vercel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROJECTS
+         ============================================================ -->
+    <section class="projects section" id="projects">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">My Work</p>
+          <h2 class="section__title">Projects</h2>
+          <p class="section__subtitle">Practice projects I built while learning front-end development.</p>
+        </div>
+
+        <div class="projects__grid">
+
+          <article class="project-card reveal">
+            <div class="project-card__image">
+              <img src="images/project-todo.jpg" alt="To-Do List App screenshot" loading="lazy">
+            </div>
+            <div class="project-card__body">
+              <h3>To-Do List App</h3>
+              <p>A clean task manager where you can add, complete and delete tasks. Tasks stay saved in the browser using localStorage.</p>
+              <div class="tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+              </div>
+              <div class="project-card__links">
+                <!-- TODO: replace '#' with your real demo and GitHub repo links -->
+                <a href="#" target="_blank" rel="noopener">Live Demo ↗</a>
+                <a href="#" target="_blank" rel="noopener">Source Code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-card__image">
+              <img src="images/project-calculator.jpg" alt="Calculator App screenshot" loading="lazy">
+            </div>
+            <div class="project-card__body">
+              <h3>Calculator App</h3>
+              <p>A simple, dark-themed calculator with all basic operations and full keyboard support.</p>
+              <div class="tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+              </div>
+              <div class="project-card__links">
+                <!-- TODO: replace '#' with your real demo and GitHub repo links -->
+                <a href="#" target="_blank" rel="noopener">Live Demo ↗</a>
+                <a href="#" target="_blank" rel="noopener">Source Code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-card__image">
+              <img src="images/project-quiz.jpg" alt="Quiz App screenshot" loading="lazy">
+            </div>
+            <div class="project-card__body">
+              <h3>Quiz App</h3>
+              <p>A multiple-choice quiz with instant feedback, score tracking and a final result screen.</p>
+              <div class="tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+              </div>
+              <div class="project-card__links">
+                <!-- TODO: replace '#' with your real demo and GitHub repo links -->
+                <a href="#" target="_blank" rel="noopener">Live Demo ↗</a>
+                <a href="#" target="_blank" rel="noopener">Source Code ↗</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT
+         ============================================================ -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">Get in Touch</p>
+          <h2 class="section__title">Contact Me</h2>
+          <p class="section__subtitle">Have a question or just want to say hi? My inbox is always open.</p>
+        </div>
+
+        <div class="contact__container">
+          <div class="contact__info reveal">
+            <h3>Let's work together!</h3>
+            <p>
+              I'm currently open to learning opportunities, internships and
+              collaboration on small projects. Feel free to reach out —
+              I usually reply within a day.
+            </p>
+
+            <div class="contact__items">
+              <div class="info-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <!-- TODO: replace with your real email -->
+                <a href="mailto:nikhil@example.com">nikhil@example.com</a>
+              </div>
+              <div class="info-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Pune, Maharashtra, India</span>
+              </div>
+            </div>
+
+            <!-- TODO: replace the hrefs with your real profile links -->
+            <div class="socials">
+              <a href="https://github.com/Nikhilsonwane69" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              </a>
+              <a href="https://twitter.com/" target="_blank" rel="noopener" aria-label="Twitter / X">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact form (validated by script.js) -->
+          <form class="contact__form reveal" id="contact-form" novalidate>
+            <div class="form__group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Enter your name">
+              <small class="form__error"></small>
+            </div>
+
+            <div class="form__group">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="email" placeholder="Enter your email">
+              <small class="form__error"></small>
+            </div>
+
+            <div class="form__group">
+              <label for="message">Your Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Write your message here..."></textarea>
+              <small class="form__error"></small>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full">Send Message</button>
+            <p class="form__message" id="form-message"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container footer__container">
+      <a href="#home" class="nav__logo">Nikhil<span>.</span></a>
+      <p>© <span id="year">2026</span> Nikhil. Built with HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Back-to-top floating button (shown by script.js after scrolling) -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- Our JavaScript — loaded at the end so the HTML is ready first -->
+  <script src="js/script.js"></script>
+</body>
+</html>
