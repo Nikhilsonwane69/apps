@@ -22,6 +22,8 @@ import {
   Phone,
   Play,
   X,
+  ChevronsLeft,
+ChevronsRight,
 } from 'lucide-react';
 
 const EMAIL = 'nikkisarete@gmail.com';
@@ -29,7 +31,7 @@ const PHONE_DISPLAY = '7757945770';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/nikhil-sonwane';
 
 const PROJECTS = [
-  { id: 'run', title: 'R UN!', category: '2D Animation', image: '/animator/run.jpg' },
+  { id: 'run', title: 'RUN!', category: '2D Animation', image: '/animator/run.jpg' },
   { id: 'daydreams', title: 'DAYDREAMS', category: 'Motion Graphics', image: '/animator/daydreams.jpg' },
   { id: 'lost-signal', title: 'LOST SIGNAL', category: 'Animated Short', image: '/animator/lost-signal.jpg' },
   { id: 'groovy-tunes', title: 'GROOVY TUNES', category: 'Music Video', image: '/animator/groovy-tunes.jpg' },
@@ -52,6 +54,48 @@ const SKILLS = [
   { name: 'C++', color: '#60a5fa', image: '/animator/skill-cplusplus.svg' },
   { name: 'Photoshop', color: '#38bdf8', image: '/animator/skill-photoshop.svg' },
   { name: 'Premiere Pro', color: '#a78bfa', image: '/animator/skill-premiere-pro.svg' },
+];
+const SERVICES = [
+  {
+    name: 'Website Development',
+    image: '/animator/services/websitedev.webp',
+    description: 'I create responsive websites with thoughtful design and useful features.',
+  },
+  {
+    name: 'App Development',
+    image: '/animator/services/appdev.webp',
+    description: 'I build app experiences for different needs and platforms.',
+  },
+  {
+    name: 'Embedded Systems',
+    image: '/animator/services/embedded.webp',
+    description: 'I explore the connection between electronics, hardware, and software.',
+  },
+  {
+    name: 'Data Analytics',
+    image: '/animator/services/dataanalyst.webp',
+    description: 'I work with data to find patterns, understand results, and share insights.',
+  },
+  {
+    name: 'UI & UX',
+    image: '/animator/services/uiux.webp',
+    description: 'I design clear, useful interfaces with the people using them in mind.',
+  },
+  {
+    name: 'Software Development',
+    image: '/animator/services/softwaredev.webp',
+    description: 'I develop software solutions and enjoy turning ideas into working projects.',
+  },
+  {
+    name: 'VLSI',
+    image: '/animator/services/vlsi.webp',
+    description: 'I am interested in VLSI and digital chip design.',
+  },
+  {
+    name: 'Video Editing',
+    image: '/animator/services/videoeditor.webp',
+    description: 'I edit video to shape footage into clear, engaging stories.',
+  },
 ];
 
 const ABOUT_PARAGRAPHS = [
@@ -283,7 +327,7 @@ function Hero({ onOpen }) {
         <motion.p className="hero-hello" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>Hey, <span>I’m</span></motion.p>
         <motion.h1 initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }}>NIKHIL</motion.h1>
         <div className="hero-underline" aria-hidden="true" />
-        <RoleCarousel />
+        {/*<RoleCarousel />*/}
         <div className="hero-actions">
           <button className="button button-lime" type="button" onClick={() => onOpen('showreel')}><Play size={17} fill="currentColor" /> Watch Showreel</button>
           <a className="button button-outline" href="#projects">View Projects <ArrowRight size={17} /></a>
@@ -297,6 +341,131 @@ function Hero({ onOpen }) {
         <span className="hero-doodle doodle-one" aria-hidden="true" />
         <span className="hero-doodle doodle-two" aria-hidden="true" />
       </motion.div>
+    </section>
+  );
+}
+
+function ServicesSection({ onOpen }) {
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end end'],
+  });
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useMotionValueEvent(scrollYProgress, 'change', (progress) => {
+    const nextIndex = Math.min(
+      SERVICES.length - 1,
+      Math.floor(progress * SERVICES.length)
+    );
+    setActiveIndex((current) => current === nextIndex ? current : nextIndex);
+  });
+
+  const service = SERVICES[activeIndex];
+const goToService = (index) => {
+  const section = sectionRef.current;
+  if (!section || index < 0 || index >= SERVICES.length) return;
+
+  const maxScroll = section.offsetHeight - window.innerHeight;
+  const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+  const progress = (index + 0.5) / SERVICES.length;
+
+  window.scrollTo({
+    top: sectionTop + maxScroll * progress,
+    behavior: 'smooth',
+  });
+};
+  return (
+    <section
+      ref={sectionRef}
+      id="services"
+      className="services-section"
+      style={{ height: `${100 + SERVICES.length * 31.25}svh` }}
+    >
+      <div className="services-sticky">
+        <span className="section-kicker">WHAT I DO</span>
+        <h2 className="services-heading">Explore My Fields</h2>
+
+        <div className="services-showcase">
+         <div className="service-visual">
+  <button
+    className="service-nav"
+    type="button"
+    onClick={() => goToService(activeIndex - 1)}
+    disabled={activeIndex === 0}
+    aria-label="Previous service"
+  >
+    <ChevronsLeft size={24} />
+  </button>
+
+  <button
+    className="service-circle"
+    type="button"
+    onClick={() => onOpen('service', service)}
+    aria-label={`Learn more about ${service.name}`}
+  >
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.img
+        key={service.image}
+        src={service.image}
+        alt={service.name}
+        loading="lazy"
+        decoding="async"
+        initial={{ opacity: 0, x: 80, scale: 0.94 }}
+        animate={{ opacity: 1, x: 0, scale: 1 }}
+        exit={{ opacity: 0, x: -80, scale: 0.94 }}
+        transition={{ duration: 0.28 }}
+      />
+    </AnimatePresence>
+  </button>
+
+  <button
+    className="service-nav"
+    type="button"
+    onClick={() => goToService(activeIndex + 1)}
+    disabled={activeIndex === SERVICES.length - 1}
+    aria-label="Next service"
+  >
+    <ChevronsRight size={24} />
+  </button>
+</div>
+
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              className="service-details"
+              key={service.name}
+              initial={{ opacity: 0, x: 60 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -60 }}
+              transition={{ duration: 0.22 }}
+            >
+              <span className="service-number">
+                {String(activeIndex + 1).padStart(2, '0')} /{' '}
+                {String(SERVICES.length).padStart(2, '0')}
+              </span>
+              <h3>{service.name}</h3>
+              <p>{service.description}</p>
+              <button
+                className="text-button"
+                type="button"
+                onClick={() => onOpen('service', service)}
+              >
+                Explore this field <ArrowRight size={17} />
+              </button>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <div className="service-progress" aria-hidden="true">
+          {SERVICES.map((item, index) => (
+            <span
+              key={item.name}
+              className={index === activeIndex ? 'active' : ''}
+            />
+          ))}
+        </div>
+        <p className="services-scroll-hint">SCROLL TO EXPLORE</p>
+      </div>
     </section>
   );
 }
@@ -415,6 +584,28 @@ function ModalContent({ modal, onSelect }) {
     return <><span className="modal-eyebrow">FEATURED PROJECT</span><img className="modal-project-image" src={project.image} alt={project.title} /><span className="modal-category">{project.category}</span><h2>{project.title}</h2><a className="button button-lime" href={`mailto:${EMAIL}?subject=${encodeURIComponent(project.title)} project`}>Discuss this project <ArrowRight size={16} /></a></>;
   }
   if (modal.type === 'gallery') return <><span className="modal-eyebrow">THE PROJECT REEL</span><h2>Featured Projects</h2><p>Pick a project to take a closer look.</p><div className="project-gallery">{PROJECTS.map((project) => <button key={project.id} type="button" onClick={() => onSelect(project)}><img src={project.image} alt="" /><span><strong>{project.title}</strong><small>{project.category}</small></span><ArrowRight size={17} /></button>)}</div></>;
+ if (modal.type === 'service') {
+  const service = modal.data;
+
+  return (
+    <>
+      <span className="modal-eyebrow">WHAT I DO</span>
+      <img
+        className="modal-project-image"
+        src={service.image}
+        alt={service.name}
+      />
+      <h2>{service.name}</h2>
+      <p>{service.description}</p>
+      <a
+        className="button button-lime"
+        href={`mailto:${EMAIL}?subject=${encodeURIComponent(service.name)}`}
+      >
+        Ask me about this <ArrowRight size={16} />
+      </a>
+    </>
+  );
+}
   if (modal.type === 'skill') {
     const skill = modal.data;
     return <><span className="modal-eyebrow">SKILLS</span><img className="skill-modal-image" src={skill.image} alt={`${skill.name} logo`} /><h2>{skill.name}</h2><p>Tools &amp; Technologies I Work With</p><a className="button button-lime" href={`mailto:${EMAIL}?subject=${encodeURIComponent(skill.name)}`}>Let’s create together <ArrowRight size={16} /></a></>;
@@ -480,6 +671,7 @@ export default function App() {
       <Header activeSection={activeSection} menuOpen={menuOpen} onMenu={toggleMenu} onOpen={openModal} />
       <main>
         <Hero onOpen={openModal} />
+        <ServicesSection onOpen={openModal} />
         <ShowreelSection onOpen={openModal} />
         <ProjectsSection onOpen={openModal} />
         <SkillsSection onOpen={openModal} />
